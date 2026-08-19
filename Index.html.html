@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Senior 2026 - El Roble Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET BÁSICO
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        linear-gradient(
+            rgba(10, 10, 20, 0.88),
+            rgba(20, 20, 40, 0.95)
+        ),
+        url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600&auto=format&fit=crop");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #ffffff;
+
+    padding-top: 240px;
+    padding-bottom: 90px;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   BANNER SUPERIOR
+   ========================================================= */
+
+.banner-estatico-top {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 160px;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.6),
+            rgba(0,51,102,0.85)
+        ),
+        url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    z-index: 1000;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.9);
+
+    border-bottom: 2px solid #ffd700;
+}
+
+.banner-estatico-top h1 {
+
+    font-size: 42px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 15px #ffd700,
+        2px 2px 5px #000;
+}
+
+.banner-estatico-top p {
+
+    font-size: 16px;
+
+    color: #ffd700;
+
+    margin-top: 5px;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   MENÚ
+   ========================================================= */
+
+nav {
+
+    position: fixed;
+
+    top: 160px;
+    left: 0;
+
+    width: 100%;
+
+    background: rgba(15,15,25,0.95);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 999;
+
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+}
+
+nav ul {
+
+    display: flex;
+
+    justify-content: center;
+
+    list-style: none;
+
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+
+    display: block;
+
+    padding: 15px 25px;
+
+    color: #ccc;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+
+    cursor: pointer;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+
+    color: #000;
+
+    background: #ffd700;
+
+    box-shadow:
+        0 0 15px rgba(255,215,0,0.6);
+}
+
+
+/* =========================================================
+   CONTENEDOR
+   ========================================================= */
+
+.contenedor {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+.pagina {
+
+    display: none;
+
+    background: rgba(20,20,30,0.85);
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.8);
+
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.pagina.activa {
+    display: block;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+
+    font-size: 32px;
+
+    color: #ffd700;
+
+    margin-bottom: 20px;
+
+    text-transform: uppercase;
+
+    border-left: 5px solid #ffd700;
+
+    padding-left: 15px;
+}
+
+p {
+
+    line-height: 1.8;
+
+    font-size: 16px;
+
+    color: #e0e0e0;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   INSTAGRAM
+   ========================================================= */
+
+.instagram-box {
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: rgba(255,215,0,0.08);
+
+    border: 1px dashed #ffd700;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.btn-instagram {
+
+    display: inline-block;
+
+    margin-top: 12px;
+
+    padding: 12px 25px;
+
+    background:
+        linear-gradient(
+            45deg,
+            #f09433,
+            #e6683c,
+            #dc2743,
+            #cc2366,
+            #bc1888
+        );
+
+    color: white;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 4px 15px rgba(220,39,67,0.4);
+
+    transition: transform 0.3s ease;
+}
+
+.btn-instagram:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   BIENVENIDA
+   ========================================================= */
+
+.bienvenida-txt {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.bienvenida-txt h2 {
+
+    border-left: none;
+
+    font-size: 36px;
+}
+
+
+/* =========================================================
+   CARRUSEL PRINCIPAL
+   ========================================================= */
+
+.carrusel-container {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    height: 450px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(255,215,0,0.4);
+
+    border:
+        2px solid rgba(255,215,0,0.5);
+}
+
+.carrusel-slides {
+
+    display: flex;
+
+    width: 400%;
+
+    height: 100%;
+
+    transition:
+        transform 0.6s ease-in-out;
+}
+
+.slide {
+
+    width: 25%;
+
+    height: 100%;
+
+    position: relative;
+}
+
+.slide img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.slide-caption {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,0.9)
+        );
+
+    color: #fff;
+
+    font-weight: 700;
+
+    font-size: 18px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   CARRUSEL MOMENTOS CLAVE
+   ========================================================= */
+
+.carrusel-19-container {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    height: 480px;
+
+    margin: 25px auto 0 auto;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(255,215,0,0.4);
+
+    border:
+        2px solid rgba(255,215,0,0.5);
+}
+
+.carrusel-19-slides {
+
+    display: flex;
+
+    width: 1900%;
+
+    height: 100%;
+
+    transition:
+        transform 0.6s ease-in-out;
+}
+
+.slide-19 {
+
+    width: calc(100% / 19);
+
+    height: 100%;
+
+    position: relative;
+}
+
+.slide-19 img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   CONTROLES
+   ========================================================= */
+
+.carrusel-controles {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+.btn-control {
+
+    background: #ffd700;
+
+    color: #000;
+
+    border: none;
+
+    padding: 10px 20px;
+
+    font-weight: bold;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition: background 0.3s;
+}
+
+.btn-control:hover {
+
+    background: #fff;
+
+    box-shadow:
+        0 0 10px #ffd700;
+}
+
+
+/* =========================================================
+   MINI PROM
+   ========================================================= */
+
+.miniprom-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px,1fr)
+        );
+
+    gap: 20px;
+
+    margin-top: 20px;
+}
+
+.miniprom-card {
+
+    background:
+        rgba(35,35,45,0.9);
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+
+    text-align: center;
+
+    transition: transform 0.3s;
+}
+
+.miniprom-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #ffd700;
+}
+
+.miniprom-card h3 {
+
+    color: #ffd700;
+
+    font-size: 16px;
+
+    margin-bottom: 12px;
+}
+
+.miniprom-carrusel {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 180px;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.5);
+}
+
+.miniprom-slides {
+
+    display: flex;
+
+    width: 200%;
+
+    height: 100%;
+
+    transition:
+        transform 0.5s ease-in-out;
+}
+
+.miniprom-slide {
+
+    width: 50%;
+
+    height: 100%;
+}
+
+.miniprom-slide img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.miniprom-btns {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 8px;
+}
+
+.btn-mini {
+
+    background: #ffd700;
+
+    color: #000;
+
+    border: none;
+
+    padding: 4px 10px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.btn-mini:hover {
+    background: #fff;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.banner-estatico-bottom {
+
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 60px;
+
+    background: #0d0d15;
+
+    border-top:
+        2px solid #ffd700;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+    z-index: 1000;
+
+    font-size: 13px;
+
+    color: #aaa;
+
+    box-shadow:
+        0 -4px 15px rgba(0,0,0,0.8);
+}
+
+.banner-estatico-bottom span {
+
+    color: #fff;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .banner-estatico-top h1 {
+        font-size: 30px;
+    }
+
+    nav ul li a {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
+
+    .pagina {
+        padding: 20px;
+    }
+
+    .carrusel-container {
+        height: 300px;
+    }
+
+    .carrusel-19-container {
+        height: 320px;
+    }
+
+    .banner-estatico-bottom {
+        font-size: 9px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     BANNER SUPERIOR
+     ========================================================= -->
+
+<header class="banner-estatico-top">
+
+    <h1>SENIOR 2026</h1>
+
+    <p>
+        El Roble Academy • Clase Oficial
+    </p>
+
+</header>
+
+
+<!-- =========================================================
+     MENÚ
+     ========================================================= -->
+
+<nav>
+
+    <ul>
+
+        <li>
+            <a
+                class="nav-link active"
+                onclick="cambiarPagina('inicio', this)"
+            >
+                Inicio
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="nav-link"
+                onclick="cambiarPagina('sinopsis', this)"
+            >
+                Nuestra Historia
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="nav-link"
+                onclick="cambiarPagina('personajes', this)"
+            >
+                Mini Prom
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="nav-link"
+                onclick="cambiarPagina('curiosidades', this)"
+            >
+                Momentos Clave
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================================================
+     CONTENEDOR
+     ========================================================= -->
+
+<div class="contenedor">
+
+
+<!-- =========================================================
+     PÁGINA 1
+     ========================================================= -->
+
+<section
+    id="inicio"
+    class="pagina activa"
+>
+
+    <div class="bienvenida-txt">
+
+        <h2>
+            BIENVENIDOS AL ESPACIO SENIOR 2026
+        </h2>
+
+        <p>
+            Explora los mejores recuerdos y la galería oficial
+            de nuestra promoción.
+        </p>
+
+    </div>
+
+
+    <!-- CARRUSEL DE INICIO -->
+
+    <div class="carrusel-container">
+
+        <div
+            class="carrusel-slides"
+            id="slider"
+        >
+
+            <div class="slide">
+
+                <img
+                    src="Hola1.jpeg"
+                    alt="Senior 2026 1"
+                >
+
+                <div class="slide-caption">
+                    Unidos desde el primer día en El Roble Academy
+                </div>
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="Hola2.jpeg"
+                    alt="Senior 2026 2"
+                >
+
+                <div class="slide-caption">
+                    Compañerismo, metas y grandes proyectos
+                </div>
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="Hola3.jpeg"
+                    alt="Senior 2026 3"
+                >
+
+                <div class="slide-caption">
+                    Listos para conquistar el futuro
+                </div>
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="Hola4.jpeg"
+                    alt="Senior 2026 4"
+                >
+
+                <div class="slide-caption">
+                    La generación que dejará huella en El Roble
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PÁGINA 2
+     ========================================================= -->
+
+<section
+    id="sinopsis"
+    class="pagina"
+>
+
+    <h2>
+        Nuestra Historia como Senior 2026
+    </h2>
+
+
+    <p>
+
+        <strong>Senior 2026</strong>
+        representa la culminación de años de esfuerzo,
+        risas, desvelos y triunfos compartidos dentro de
+        los pasillos de El Roble Academy.
+
+    </p>
+
+
+    <p>
+
+        Desde nuestros primeros años en la institución
+        hasta convertirnos en los líderes y los hermanos
+        mayores del colegio, hemos construido una hermandad
+        basada en el respeto, la amistad y el deseo
+        constante de superación.
+
+    </p>
+
+
+    <p>
+
+        Este año no solo marca el final de una etapa
+        estudiantil, sino el inicio de un nuevo camino
+        donde cada uno de nosotros llevará en alto el
+        nombre de nuestra promoción y de nuestra querida
+        academia.
+
+    </p>
+
+
+    <div class="instagram-box">
+
+        <p>
+
+            📸 ¡Vive nuestros momentos y mira todo lo
+            que compartimos en nuestro día a día!
+
+        </p>
+
+
+        <a
+            href="https://www.instagram.com/seniors26cmm/"
+            target="_blank"
+            class="btn-instagram"
+        >
+
+            Visítanos en Instagram
+            (@seniors26cmm)
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PÁGINA 3 - MINI PROM
+     ========================================================= -->
+
+<section
+    id="personajes"
+    class="pagina"
+>
+
+    <h2>
+        Mini Prom
+    </h2>
+
+
+    <p
+        style="
+            font-style: italic;
+            color: #ffd700;
+            margin-bottom: 20px;
+        "
+    >
+
+        Conoce a cada integrante de nuestra promoción
+        con dos fotos exclusivas.
+
+    </p>
+
+
+    <div class="miniprom-grid">
+
+
+        <!-- =================================================
+             1. ALISSON ERAZO
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Alisson Erazo
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini1"
+            >
+
+                <div class="miniprom-slides">
+
+                    <!-- MINI PRIMERO -->
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Erazomini.jpeg"
+                            alt="Alisson Erazo Mini"
+                        >
+
+                    </div>
+
+
+                    <!-- BIG DESPUÉS -->
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Erazobig.jpeg"
+                            alt="Alisson Erazo Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(1,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(1,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             2. ANA AMADOR
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Ana Amador
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini2"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Amadormini.jpeg"
+                            alt="Ana Amador Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Amadorbig.jpeg"
+                            alt="Ana Amador Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(2,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(2,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             3. ANDREA SERRANO
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Andrea Serrano
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini3"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Serranomini.jpeg"
+                            alt="Andrea Serrano Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Serranobig.jpeg"
+                            alt="Andrea Serrano Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(3,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(3,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             4. ANGIE LANZA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Angie Lanza
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini4"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Lanzamini.jpeg"
+                            alt="Angie Lanza Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Lanzabig.jpeg"
+                            alt="Angie Lanza Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(4,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(4,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             5. AYELEN AVILA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Ayelen Avila
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini5"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Avilamini.jpeg"
+                            alt="Ayelen Avila Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Avilabig.jpeg"
+                            alt="Ayelen Avila Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(5,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(5,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             6. CAMILA LOPEZ
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Camila Lopez
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini6"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Lopezmini.jpeg"
+                            alt="Camila Lopez Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Lopezbig.jpeg"
+                            alt="Camila Lopez Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(6,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(6,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             7. EIMY BAIZA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Eimy Baiza
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini7"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Baizamini.jpeg"
+                            alt="Eimy Baiza Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Baizabig.jpeg"
+                            alt="Eimy Baiza Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(7,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(7,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             8. MARIA MENDOZA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Maria Mendoza
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini8"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Mendozamini.jpeg"
+                            alt="Maria Mendoza Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Mendozabig.jpeg"
+                            alt="Maria Mendoza Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(8,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(8,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             9. SOEMY SALINAS
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Soemy Salinas
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini9"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Salinasmini.jpeg"
+                            alt="Soemy Salinas Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Salinasbig.jpeg"
+                            alt="Soemy Salinas Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(9,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(9,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             10. SOLANGI ZUNIGA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Solangi Zuniga
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini10"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Zunigamini.jpeg"
+                            alt="Solangi Zuniga Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Zunigabig.jpeg"
+                            alt="Solangi Zuniga Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(10,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(10,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             11. VALERIA CAÑAS
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Valeria Cañas
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini11"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Cañasmini.jpeg"
+                            alt="Valeria Cañas Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Cañasbig.jpeg"
+                            alt="Valeria Cañas Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(11,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(11,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             12. ANDRE VILLAFRANCA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Andre Villafranca
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini12"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Villafrancamini.jpeg"
+                            alt="Andre Villafranca Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Villafrancabig.jpeg"
+                            alt="Andre Villafranca Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(12,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(12,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             13. DANNY GALLO
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Danny Gallo
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini13"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Gallomini.jpeg"
+                            alt="Danny Gallo Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Gallobig.jpeg"
+                            alt="Danny Gallo Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(13,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(13,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             14. DIEGO VALLADARES
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Diego Valladares
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini14"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Valladaresmini.jpeg"
+                            alt="Diego Valladares Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Valladaresbig.jpeg"
+                            alt="Diego Valladares Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(14,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(14,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             15. MATEO GOMEZ
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Mateo Gomez
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini15"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Gomezmini.jpeg"
+                            alt="Mateo Gomez Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Gomezbig.jpeg"
+                            alt="Mateo Gomez Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(15,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(15,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             16. MAURICIO GARCIA
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Mauricio Garcia
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini16"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Garciamini.jpeg"
+                            alt="Mauricio Garcia Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Garciabig.jpeg"
+                            alt="Mauricio Garcia Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(16,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(16,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             17. JAFETH LOZANO
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Jafeth Lozano
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini17"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Lozanomini.jpeg"
+                            alt="Jafeth Lozano Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Lozanobig.jpeg"
+                            alt="Jafeth Lozano Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(17,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(17,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             18. NELSON SOTO
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Nelson Soto
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini18"
+            >
+
+                <div class="miniprom-slides">
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Sotomini.jpeg"
+                            alt="Nelson Soto Mini"
+                        >
+
+                    </div>
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Sotobig.jpeg"
+                            alt="Nelson Soto Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(18,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(18,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             19. RAFAEL FLORES
+             ================================================= -->
+
+        <div class="miniprom-card">
+
+            <h3>
+                Rafael Flores
+            </h3>
+
+            <div
+                class="miniprom-carrusel"
+                id="mini19"
+            >
+
+                <div class="miniprom-slides">
+
+                    <!-- MINI PRIMERO -->
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Floresmini.jpeg"
+                            alt="Rafael Flores Mini"
+                        >
+
+                    </div>
+
+
+                    <!-- BIG DESPUÉS -->
+
+                    <div class="miniprom-slide">
+
+                        <img
+                            src="Floresbig.jpeg"
+                            alt="Rafael Flores Big"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="miniprom-btns">
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(19,-1)"
+                >
+                    Anterior
+                </button>
+
+                <button
+                    class="btn-mini"
+                    onclick="moverMini(19,1)"
+                >
+                    Siguiente
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PÁGINA 4 - MOMENTOS CLAVE
+     ========================================================= -->
+
+<section
+    id="curiosidades"
+    class="pagina"
+>
+
+    <h2>
+        Momentos Clave de la Promoción
+    </h2>
+
+
+    <p>
+
+        Explora nuestra galería especial de 19 momentos
+        que representan la esencia de nuestra promoción.
+
+    </p>
+
+
+    <div class="carrusel-19-container">
+
+        <div
+            class="carrusel-19-slides"
+            id="slider19"
+        >
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH1.jpeg"
+                    alt="Momento 1"
+                >
+
+                <div class="slide-caption">
+                    1. El Legado: La generación que cambió
+                    las reglas del juego.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH2.jpeg"
+                    alt="Momento 2"
+                >
+
+                <div class="slide-caption">
+                    2. Energía sin límites en cada recreo
+                    y actividad.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH3.jpeg"
+                    alt="Momento 3"
+                >
+
+                <div class="slide-caption">
+                    3. Los desvelos y cafés antes de
+                    los exámenes finales.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH4.jpeg"
+                    alt="Momento 4"
+                >
+
+                <div class="slide-caption">
+                    4. Unión inquebrantable ante cualquier
+                    reto escolar.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH5.jpeg"
+                    alt="Momento 5"
+                >
+
+                <div class="slide-caption">
+                    5. Risas que se escuchaban hasta
+                    la dirección.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH6.jpeg"
+                    alt="Momento 6"
+                >
+
+                <div class="slide-caption">
+                    6. Trabajo en equipo: Nadie se queda atrás.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH7.jpeg"
+                    alt="Momento 7"
+                >
+
+                <div class="slide-caption">
+                    7. Creatividad pura en cada proyecto de clase.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH8.jpeg"
+                    alt="Momento 8"
+                >
+
+                <div class="slide-caption">
+                    8. Celebraciones épicas que hicieron historia.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH9.jpeg"
+                    alt="Momento 9"
+                >
+
+                <div class="slide-caption">
+                    9. Apoyo mutuo en los momentos más difíciles.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH10.jpeg"
+                    alt="Momento 10"
+                >
+
+                <div class="slide-caption">
+                    10. Estilo y actitud que caracterizan
+                    a los Seniors.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH11.jpeg"
+                    alt="Momento 11"
+                >
+
+                <div class="slide-caption">
+                    11. El alma de los eventos deportivos
+                    del colegio.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH12.jpeg"
+                    alt="Momento 12"
+                >
+
+                <div class="slide-caption">
+                    12. Pasillos llenos de recuerdos imborrables.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH13.jpeg"
+                    alt="Momento 13"
+                >
+
+                <div class="slide-caption">
+                    13. Liderazgo nato en cada iniciativa estudiantil.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH14.jpeg"
+                    alt="Momento 14"
+                >
+
+                <div class="slide-caption">
+                    14. Amistades verdaderas forjadas para toda la vida.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH15.jpeg"
+                    alt="Momento 15"
+                >
+
+                <div class="slide-caption">
+                    15. Momentos de relax y buena vibra compartida.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH16.jpeg"
+                    alt="Momento 16"
+                >
+
+                <div class="slide-caption">
+                    16. Organización y entrega en las actividades
+                    de promo.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH17.jpeg"
+                    alt="Momento 17"
+                >
+
+                <div class="slide-caption">
+                    17. Debates y charlas profundas que marcaron época.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH18.jpeg"
+                    alt="Momento 18"
+                >
+
+                <div class="slide-caption">
+                    18. Listos para devorarse el mundo universitario.
+                </div>
+
+            </div>
+
+
+            <div class="slide-19">
+
+                <img
+                    src="BUH19.jpeg"
+                    alt="Momento 19"
+                >
+
+                <div class="slide-caption">
+                    19. Promoción 2026: Una familia que jamás se olvida.
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <div class="carrusel-controles">
+
+        <button
+            class="btn-control"
+            onclick="anteriorSlide19()"
+        >
+            Anterior
+        </button>
+
+
+        <button
+            class="btn-control"
+            onclick="siguienteSlide19()"
+        >
+            Siguiente
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="banner-estatico-bottom">
+
+    <div>
+        🎓
+        <span>ESTADO:</span>
+        Promoción Graduada 2026
+    </div>
+
+    <div>
+        🏫
+        <span>INSTITUCIÓN:</span>
+        El Roble Academy
+    </div>
+
+    <div>
+        ⭐
+        <span>VALORES:</span>
+        Honor, Unión y Excelencia
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   CAMBIAR PÁGINA
+   ========================================================= */
+
+function cambiarPagina(paginaId, elementoNav) {
+
+    const paginas =
+        document.querySelectorAll('.pagina');
+
+    paginas.forEach(
+        pag => pag.classList.remove('activa')
+    );
+
+
+    const links =
+        document.querySelectorAll('.nav-link');
+
+    links.forEach(
+        link => link.classList.remove('active')
+    );
+
+
+    document
+        .getElementById(paginaId)
+        .classList.add('activa');
+
+
+    elementoNav.classList.add('active');
+}
+
+
+/* =========================================================
+   CARRUSEL PRINCIPAL
+   ========================================================= */
+
+let indiceSlide = 0;
+
+const slider =
+    document.getElementById('slider');
+
+const totalSlides = 4;
+
+
+function moverCarrusel() {
+
+    indiceSlide++;
+
+    if (indiceSlide >= totalSlides) {
+        indiceSlide = 0;
+    }
+
+    slider.style.transform =
+        `translateX(-${indiceSlide * 25}%)`;
+}
+
+
+setInterval(
+    moverCarrusel,
+    3500
+);
+
+
+/* =========================================================
+   MINI PROM
+   ========================================================= */
+
+const indicesMini = {};
+
+
+for (
+    let i = 1;
+    i <= 19;
+    i++
+) {
+
+    indicesMini[i] = 0;
+}
+
+
+function moverMini(id, direccion) {
+
+    indicesMini[id] += direccion;
+
+
+    if (indicesMini[id] > 1) {
+
+        indicesMini[id] = 0;
+
+    }
+
+
+    else if (indicesMini[id] < 0) {
+
+        indicesMini[id] = 1;
+
+    }
+
+
+    const contenedorSlides =
+        document.querySelector(
+            `#mini${id} .miniprom-slides`
+        );
+
+
+    contenedorSlides.style.transform =
+        `translateX(-${indicesMini[id] * 50}%)`;
+}
+
+
+/* =========================================================
+   CARRUSEL DE 19 FOTOS
+   ========================================================= */
+
+let indiceSlide19 = 0;
+
+const slider19 =
+    document.getElementById('slider19');
+
+const totalSlides19 = 19;
+
+
+function actualizarCarrusel19() {
+
+    slider19.style.transform =
+        `translateX(-${indiceSlide19 * (100 / totalSlides19)}%)`;
+}
+
+
+function siguienteSlide19() {
+
+    indiceSlide19++;
+
+
+    if (indiceSlide19 >= totalSlides19) {
+
+        indiceSlide19 = 0;
+
+    }
+
+
+    actualizarCarrusel19();
+}
+
+
+function anteriorSlide19() {
+
+    indiceSlide19--;
+
+
+    if (indiceSlide19 < 0) {
+
+        indiceSlide19 =
+            totalSlides19 - 1;
+
+    }
+
+
+    actualizarCarrusel19();
+}
+
+
+/* Cambio automático */
+
+setInterval(
+    siguienteSlide19,
+    4000
+);
+
+
+</script>
+
+
+</body>
+</html>
